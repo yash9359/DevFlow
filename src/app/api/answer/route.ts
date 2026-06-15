@@ -3,8 +3,6 @@ import { databases, users } from "@/models/server/config";
 import { NextRequest, NextResponse } from "next/server";
 import { ID } from "node-appwrite";
 import { UserPrefs } from "@/store/Auth";
-import next from "next";
-import { data } from "framer-motion/client";
 
 export async function POST(request: NextRequest) {
     try {
@@ -21,7 +19,7 @@ export async function POST(request: NextRequest) {
             },
         );
 
-        // Increase author reputation
+        // Increase author reputation(kykui author ne answer post kiya)
 
         //get prefs
 
@@ -61,7 +59,7 @@ export async function DELETE(request: NextRequest) {
             answerId,
         );
 
-        // answer delete hua to abb reputaion km karni hogi
+        // answer delete hua to abb reputation km karni hogi
 
         // getPrefs
         const prefs = await users.getPrefs<UserPrefs>(answer.authorId);
